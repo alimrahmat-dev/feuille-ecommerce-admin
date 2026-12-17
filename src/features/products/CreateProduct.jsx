@@ -3,7 +3,7 @@ import Input from "../../components/formComponents/Input";
 import Modal from "../../components/Modal";
 
 export default function CreateProduct() {
-  //dataTable
+    //dataTable
     // const productForm = [
     //     { name: 'name', label: 'Nama', type: 'text', as:"input", },
     //     { name: 'email', description: 'Deskripsi', type: 'text', as:"text"},
@@ -13,49 +13,49 @@ export default function CreateProduct() {
     // ]
 
     const [harga, setHarga] = useState()
-    console.log("harga" +harga);
+    console.log("harga" + harga);
 
-        const handleSubmit = (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
         // Cara mengambil angka aslinya saja untuk dikirim ke database/API
         const angkaAsli = harga.replace(/[^0-9]/g, "");
         console.log("Data siap kirim:", Number(angkaAsli));
     };
-    
 
-     const formatKeRupiah = (angka) => {
-                const numberString = angka.replace(/[^,\d]/g, "").toString();
 
-                const split = numberString.split(",");
-                const sisa = split[0].length % 3;
-                let rupiah = split[0].substr(0, sisa);
-                const ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+    const formatKeRupiah = (angka) => {
+        const numberString = angka.replace(/[^,\d]/g, "").toString();
 
-                if (ribuan) {
-                        const separator = sisa ? "." : "";
-                        rupiah += separator + ribuan.join(".");
-                }
+        const split = numberString.split(",");
+        const sisa = split[0].length % 3;
+        let rupiah = split[0].substr(0, sisa);
+        const ribuan = split[0].substr(sisa).match(/\d{3}/gi);
 
-                rupiah = split[1] !== undefined ? rupiah + "," + split[1] : rupiah;
-                return rupiah ? "Rp " + rupiah : "";
-        };
-
-        const handleChange = (e) =>{
-            const inputHarga = e.target.value
-            setHarga(formatKeRupiah(inputHarga))
+        if (ribuan) {
+            const separator = sisa ? "." : "";
+            rupiah += separator + ribuan.join(".");
         }
+
+        rupiah = split[1] !== undefined ? rupiah + "," + split[1] : rupiah;
+        return rupiah ? "Rp " + rupiah : "";
+    };
+
+    const handleChange = (e) => {
+        const inputHarga = e.target.value
+        setHarga(formatKeRupiah(inputHarga))
+    }
 
 
     return (
         <Modal>
-                                <form onSubmit={handleSubmit} className="flex flex-col gap-2" >
-            
-            <Input type={"text"} name={'name'} placeholder={"Nama Produk"} label={"Produk"} />
-            <Input type={"text"} name={'name'} placeholder={"Nama Produk"} label={"Produk"} />
-            <Input type={"text"} name={'name'} placeholder={"Nama Produk"} label={"Produk"} />
-            <Input type={"text"} name={'name'} placeholder={"Nama Produk"} label={"Produk"}onChange={handleChange} value={harga}    />
+            <form onSubmit={handleSubmit} className="flex flex-col gap-2" >
 
-            <button className="p-2 primary text-white rounded-2xl">Kirim</button>
+                <Input type={"text"} name={'name'} placeholder={"Nama Produk"} label={"Produk"} />
+                <Input type={"text"} name={'category_id'} placeholder={"Category"} label={"Kategori"} />
+                <Input type={"text"} name={'description'} placeholder={""} label={"Deskripsi"} />
+                <Input type={"radio"} name={'base_price'} placeholder={"Nama Produk"} label={"Produk"} onChange={handleChange} value={harga} />
+
+                <button className="p-2 primary text-white rounded-2xl">Kirim</button>
             </form>
         </Modal>
     )

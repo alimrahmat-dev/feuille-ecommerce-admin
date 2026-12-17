@@ -26,7 +26,19 @@ export default function Input({ type, width, placeholder, name, label, onChange,
               placeholder={placeholder}
             />
 
-          </div> :""
+          </div> :  
+          type === "radio" ?
+           <div className="flex flex-col gap-2">
+            <label htmlFor="">{label}</label>
+            <input
+              type={type}
+              id={name}
+              name={name}
+              className={``}
+              placeholder={placeholder}
+            />
+            </div> :""
+
         }
 
     </div>
